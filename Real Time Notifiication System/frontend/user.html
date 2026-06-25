@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>User Notifications</h1>
+
+<div id="notificationBox"></div>
+
+<script>
+async function loadNotifications() {
+
+    const response = await fetch("http://localhost:5000/notifications");
+
+    const data = await response.json();
+
+    let output = "";
+
+    data.forEach(item => {
+        output += `<p>${item.message}</p>`;
+    });
+
+    document.getElementById("notificationBox").innerHTML = output;
+}
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>
